@@ -1,0 +1,11 @@
+---
+interface Props { nama: string }
+const { nama } = Astro.props;
+const jalur: Record<string, string> = {
+  pasien: 'M16 8a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM4 21a8 7 0 0 1 16 0',
+  hamil: 'M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.7 12 20 12 20Z',
+  kb: 'M15 3l6 6m-2-2-9.5 9.5L5 13l9.5-9.5M8 15l-5 5m9-12 3 3',
+  laporan: 'M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6',
+};
+---
+<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={jalur[nama]} /></svg>

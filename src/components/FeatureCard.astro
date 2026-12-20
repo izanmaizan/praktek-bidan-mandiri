@@ -1,0 +1,16 @@
+---
+import Ikon from './Ikon.astro';
+interface Props { ikon: string; judul: string; poin: string[] }
+const { ikon, judul, poin } = Astro.props;
+---
+<article class="fitur">
+  <span class="ikon"><Ikon nama={ikon} /></span>
+  <h3>{judul}</h3>
+  {poin.map((p) => <p>{p}</p>)}
+</article>
+<style>
+  .fitur { padding: 2rem 0 0; border-top: 1px solid #cfe5df; }
+  .ikon { display: inline-flex; color: #0E8072; margin-bottom: 1rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 .6rem; color: #153B3A; letter-spacing: -.01em; }
+  p { margin: 0 0 .35rem; color: #4b6563; font-size: .98rem; line-height: 1.6; }
+</style>

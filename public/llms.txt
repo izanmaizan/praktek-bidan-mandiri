@@ -1,0 +1,35 @@
+# PMB — Praktek Mandiri Bidan
+
+> Aplikasi Android buatan LunaBlue untuk bidan. Menggantikan buku register kunjungan dengan rekam medis digital per pasien yang bekerja tanpa internet. Tersedia di Google Play Indonesia dan Malaysia.
+
+- Situs: https://praktek-bidan-mandiri.vercel.app
+- Google Play: https://play.google.com/store/apps/details?id=id.pmb
+- Package ID: id.pmb
+- Platform: Android 7.0 ke atas. Belum tersedia untuk iPhone.
+- Bahasa aplikasi: Indonesia
+- Harga: gratis diunduh, coba hingga 10 pasien, buka penuh sekali bayar Rp 79.000 (bukan langganan)
+- Pengembang: LunaBlue
+
+## Untuk siapa
+- Bidan di Praktek Mandiri Bidan (PMB)
+- Klinik pratama dan klinik bidan
+- Bidan desa, poskesdes, polindes, dan pustu di daerah tanpa sinyal
+- Bidan puskesmas dan poli kebidanan rumah sakit, sebagai catatan pribadi atau praktik sore. Tidak menggantikan SIMPUS atau SIMRS.
+
+## Yang dicatat
+- Pasien berobat umum: keluhan, pemeriksaan, tensi, berat badan, diagnosis, terapi, biaya
+- Ibu hamil (ANC): HPHT, usia kehamilan, taksiran persalinan dengan rumus Naegele, GPAH
+- Akseptor KB: jenis KB, tanggal suntik, tanggal kembali, pengingat jatuh tempo
+- Persalinan dan nifas, tersambung dengan episode kehamilan
+
+## Fitur
+- Satu pasien satu No MR seumur hidup, riwayat dalam satu linimasa
+- Bekerja penuh tanpa internet, tanpa server, tanpa akun
+- Basis data terenkripsi di perangkat, cadangan bisa diberi kata sandi
+- Cetak A4: kartu berobat, riwayat pasien, register harian, laporan pemasukan
+- Mode Server: buka dari peramban laptop lewat WiFi atau hotspot yang sama
+- Tanpa iklan dan tanpa pelacakan
+
+## Batasan
+- Belum terintegrasi dengan SatuSehat Kemenkes
+- Aplikasi tidak memiliki PIN sendiri; perlindungan akses memakai kunci layar HP

@@ -1,0 +1,354 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.png';
+import logo from '../assets/logo.png';
+import layarBeranda from '../assets/layar-beranda.png';
+import layarAnc from '../assets/layar-anc.png';
+import layarPengingat from '../assets/layar-pengingat.png';
+import PlayButton from '../components/PlayButton.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import { situs, kataKunci, fitur, jenisPasien, tempat, keunggulan, faq } from '../data';
+
+const tahun = new Date().getFullYear();
+const kanonik = situs.url + '/';
+const og = situs.url + '/og.jpg';
+
+const layar = [
+  { src: layarBeranda, alt: 'Layar Beranda aplikasi PMB: daftar tindakan hari ini, jumlah pasien, KB aktif, ibu hamil, dan kunjungan hari ini', judul: 'Beranda', isi: 'Pasien KB jatuh tempo dan ibu hamil mendekati TP langsung terlihat saat aplikasi dibuka.' },
+  { src: layarAnc, alt: 'Layar kunjungan ibu hamil di aplikasi PMB: GPAH, HPHT, taksiran persalinan, dan usia kehamilan', judul: 'Kunjungan ANC', isi: 'HPHT, TP, usia kehamilan, dan GPAH terisi otomatis. Berat dan tensi lalu tampil sebagai pembanding.' },
+  { src: layarPengingat, alt: 'Layar Pengingat aplikasi PMB berisi daftar pasien KB yang terlambat dan akan datang', judul: 'Pengingat', isi: 'Daftar akseptor KB yang terlambat dan yang akan datang, lengkap dengan tanggal kembali.' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${kanonik}#lunablue`, name: situs.pengembang, url: kanonik, logo: `${situs.url}/icon-512.png` },
+    { '@type': 'WebSite', '@id': `${kanonik}#situs`, url: kanonik, name: situs.nama, inLanguage: 'id-ID', publisher: { '@id': `${kanonik}#lunablue` } },
+    {
+      '@type': 'MobileApplication',
+      '@id': `${kanonik}#aplikasi`,
+      name: situs.nama,
+      alternateName: ['PMB', 'Aplikasi Praktek Mandiri Bidan', 'Aplikasi Bidan PMB'],
+      description: situs.deskripsi,
+      operatingSystem: 'Android 7.0+',
+      applicationCategory: 'MedicalApplication',
+      applicationSubCategory: 'Rekam medis dan register kunjungan bidan',
+      inLanguage: 'id',
+      url: kanonik,
+      downloadUrl: situs.play,
+      installUrl: situs.play,
+      sameAs: [situs.play],
+      image: og,
+      screenshot: layar.map((l) => situs.url + l.src.src),
+      author: { '@id': `${kanonik}#lunablue` },
+      publisher: { '@id': `${kanonik}#lunablue` },
+      countriesSupported: ['ID', 'MY'],
+      audience: { '@type': 'PeopleAudience', audienceType: 'Bidan dan tenaga kesehatan kebidanan' },
+      offers: [
+        { '@type': 'Offer', name: 'Unduh gratis, coba hingga 10 pasien', price: '0', priceCurrency: 'IDR', url: situs.play, availability: 'https://schema.org/InStock' },
+        { '@type': 'Offer', name: 'Buka penuh, sekali bayar', price: '79000', priceCurrency: 'IDR', url: situs.play, availability: 'https://schema.org/InStock' },
+      ],
+      featureList: [...fitur.map((f) => f.judul), ...keunggulan.map((k) => k.judul)],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${kanonik}#faq`,
+      mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.t, acceptedAnswer: { '@type': 'Answer', text: q.j } })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{situs.judul}</title>
+    <meta name="description" content={situs.deskripsi} />
+    <meta name="keywords" content={kataKunci.join(', ')} />
+    <meta name="author" content={situs.pengembang} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0E8072" />
+    <link rel="canonical" href={kanonik} />
+    <link rel="alternate" hreflang="id" href={kanonik} />
+    <link rel="alternate" hreflang="ms" href={kanonik} />
+    <link rel="alternate" hreflang="x-default" href={kanonik} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="google-play-app" content="app-id=id.pmb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={situs.nama} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="ms_MY" />
+    <meta property="og:title" content={situs.judul} />
+    <meta property="og:description" content={situs.deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="676" />
+    <meta property="og:image:alt" content="Bidan memeriksa ibu hamil di ruang praktik" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={situs.judul} />
+    <meta name="twitter:description" content={situs.deskripsi} />
+    <meta name="twitter:image" content={og} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Langsung ke isi</a>
+    <main>
+      <section class="hero" aria-labelledby="judul">
+        <Image
+          class="hero-gambar"
+          src={hero}
+          widths={[640, 960, 1280, 1672]}
+          sizes="(max-width: 820px) 100vw, 66vw"
+          format="webp"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+          alt="Bidan berseragam putih dengan stetoskop mencatat pemeriksaan ibu hamil berbaju pink di ruang praktik bidan"
+        />
+        <div class="hero-isi">
+          <div class="merek">
+            <Image src={logo} width={80} height={80} densities={[1, 2]} alt="Logo aplikasi PMB" class="logo" loading="eager" />
+            <div>
+              <p class="nama">PMB</p>
+              <p class="sub">Praktek Mandiri Bidan</p>
+            </div>
+          </div>
+          <h1 id="judul">Pendamping Terbaik untuk Kesehatan Ibu dan Anak</h1>
+          <p class="lead">Catat pasien berobat, pantau kehamilan, ingat jadwal suntik KB, dan rapikan rekam medis praktik Anda dengan mudah, tanpa internet.</p>
+          <PlayButton />
+          <p class="kecil">Praktis, mudah, dan membantu pelayanan bidan setiap hari.</p>
+        </div>
+        <svg class="gelombang" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70c180-40 360-60 560-30s380 70 600 40 220-50 280-60v100H0Z" fill="#F4FAF8" />
+        </svg>
+      </section>
+
+      <section id="isi" class="bungkus fitur" aria-labelledby="fitur-judul">
+        <h2 id="fitur-judul">Semua catatan praktik bidan dalam satu aplikasi</h2>
+        <p class="pengantar">Pengganti buku register kunjungan, kartu berobat, dan buku kas. Setiap pasien punya satu No MR seumur hidup.</p>
+        <div class="kolom-empat">
+          {fitur.map((f) => <FeatureCard {...f} />)}
+        </div>
+      </section>
+
+      <section class="layar" aria-labelledby="layar-judul">
+        <div class="bungkus layar-isi">
+          <div class="layar-teks">
+            <h2 id="layar-judul">Lihat langsung isi aplikasinya</h2>
+            <p class="pengantar">Tampilan asli PMB di HP Android. Data pada gambar adalah contoh.</p>
+          </div>
+          <div class="layar-daftar">
+            {layar.map((l) => (
+              <figure>
+                <Image src={l.src} widths={[400, 600, 800]} sizes="(max-width: 560px) 72vw, 300px" format="webp" quality={78} alt={l.alt} class="hp" />
+                <figcaption><strong>{l.judul}</strong>{l.isi}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="bungkus ruang" aria-labelledby="pasien-judul">
+        <h2 id="pasien-judul">Dari pasien berobat sampai ibu hamil dan nifas</h2>
+        <p class="pengantar">Semua jenis kunjungan menempel pada pasien yang sama, sehingga riwayatnya terbaca dalam satu linimasa.</p>
+        <ol class="baris">
+          {jenisPasien.map((p, i) => (
+            <li>
+              <span class="nomor">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.judul}</h3>
+              <p>{p.isi}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="putih" aria-labelledby="tempat-judul">
+        <div class="bungkus dua-kolom">
+          <div class="lekat">
+            <h2 id="tempat-judul">Untuk bidan di mana pun Anda melayani</h2>
+            <p class="pengantar">Praktik mandiri, klinik, desa, puskesmas, hingga poli kebidanan rumah sakit.</p>
+          </div>
+          <dl class="tempat">
+            {tempat.map((t) => (
+              <div>
+                <dt>{t.judul}</dt>
+                <dd>{t.isi}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="bungkus ruang" aria-labelledby="unggul-judul">
+        <h2 id="unggul-judul">Dibuat untuk cara kerja bidan sehari-hari</h2>
+        <div class="unggul">
+          {keunggulan.map((k) => (
+            <div>
+              <h3>{k.judul}</h3>
+              <p>{k.isi}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="putih" aria-labelledby="faq-judul">
+        <div class="bungkus dua-kolom">
+          <div class="lekat">
+            <h2 id="faq-judul">Tanya jawab seputar aplikasi bidan dan rekam medis</h2>
+            <p class="pengantar">Belum terjawab? Baca deskripsi lengkap di halaman Google Play.</p>
+          </div>
+          <div class="faq">
+            {faq.map((q) => (
+              <details>
+                <summary><h3>{q.t}</h3></summary>
+                <p>{q.j}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="ajakan" aria-labelledby="ajakan-judul">
+        <div class="bungkus ajakan-isi">
+          <div>
+            <h2 id="ajakan-judul">Mulai rapikan catatan praktik Anda hari ini</h2>
+            <p>Gratis diunduh dan bisa dicoba hingga 10 pasien. Buka penuh dengan sekali bayar Rp 79.000.</p>
+          </div>
+          <PlayButton varian="terang" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="bungkus">
+      <p class="f-nama">PMB – Praktek Mandiri Bidan</p>
+      <p>Developed by {situs.pengembang}</p>
+      <p>© {tahun} {situs.pengembang}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { --primer: #0E8072; --sekunder: #16A89A; --latar: #F4FAF8; --putih: #FFFFFF; --teks: #153B3A; --redup: #4b6563; --garis: #d6e8e3; --mint: #DDF5EF; --pink: #FCE5EC; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--latar); color: var(--teks); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { letter-spacing: -.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; height: auto; display: block; }
+  :focus-visible { outline: 3px solid var(--sekunder); outline-offset: 3px; }
+</style>
+
+<style>
+  .lewati { position: absolute; left: 1rem; top: -4rem; background: var(--teks); color: #fff; padding: .75rem 1rem; border-radius: 10px; z-index: 10; text-decoration: none; }
+  .lewati:focus { top: 1rem; }
+  .bungkus { width: min(1180px, 100%); margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+  .hero { position: relative; min-height: max(640px, calc(66vw * 941 / 1672)); display: flex; align-items: center; overflow: hidden; isolation: isolate; background: var(--latar); }
+  .hero-gambar { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; height: 100%; object-fit: cover; object-position: 28% center; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+  .hero-isi { width: min(1180px, 100%); margin: 0 auto; padding: 4rem 1.5rem 7rem; }
+  .hero-isi > * { max-width: 500px; }
+  .merek { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.25rem; }
+  .logo { width: 80px; height: 80px; border-radius: 20px; background: #fff; padding: 7px; box-shadow: 0 8px 24px rgba(14, 128, 114, .16); }
+  .nama { font-size: 3rem; font-weight: 800; margin: 0; line-height: 1; letter-spacing: -.03em; }
+  .sub { margin: .3rem 0 0; font-size: 1.1rem; font-weight: 600; color: var(--primer); }
+  h1 { font-size: clamp(2.1rem, 3.4vw, 2.9rem); line-height: 1.12; margin: 0 0 1.1rem; font-weight: 800; }
+  .lead { font-size: 1.125rem; line-height: 1.65; color: #35514f; margin: 0 0 2rem; }
+  .kecil { margin: 1rem 0 0; font-size: .92rem; color: var(--redup); }
+  .gelombang { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 100px; }
+
+  h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; margin: 0 0 .9rem; max-width: 720px; font-weight: 800; }
+  .pengantar { font-size: 1.06rem; line-height: 1.65; color: var(--redup); max-width: 620px; margin: 0; }
+
+  .fitur { padding-top: 4.5rem; padding-bottom: 6rem; }
+  .ruang { padding-top: 6rem; }
+  .kolom-empat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 3rem; }
+
+  .layar { background: var(--teks); color: #e8f3f0; padding: 6rem 0; overflow: hidden; }
+  .layar h2 { color: #fff; }
+  .layar .pengantar { color: #a9c6c0; }
+  .layar-isi { display: grid; grid-template-columns: minmax(240px, 1fr) 2.2fr; gap: 3rem; align-items: center; }
+  .layar-daftar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; align-items: start; }
+  .layar-daftar figure { margin: 0; }
+  .layar-daftar figure:nth-child(2) { margin-top: 3rem; }
+  .hp { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border-radius: 22px; border: 6px solid #0b2726; box-shadow: 0 24px 48px rgba(0, 0, 0, .35); }
+  figcaption { margin-top: 1rem; font-size: .9rem; line-height: 1.55; color: #a9c6c0; }
+  figcaption strong { display: block; color: #fff; font-size: 1rem; margin-bottom: .2rem; }
+
+  .baris { list-style: none; margin: 3rem 0 6rem; padding: 0; border-top: 1px solid var(--garis); }
+  .baris li { display: grid; grid-template-columns: 4rem minmax(180px, 1fr) 2fr; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--garis); }
+  .nomor { font-size: .9rem; font-weight: 700; color: var(--sekunder); font-variant-numeric: tabular-nums; }
+  .baris h3 { margin: 0; font-size: 1.2rem; }
+  .baris p { margin: 0; color: var(--redup); line-height: 1.6; }
+  .baris li:nth-child(2) .nomor, .baris li:nth-child(4) .nomor { color: #c2557a; }
+
+  .putih { background: var(--putih); padding: 6rem 0; }
+  .dua-kolom { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  .lekat { position: sticky; top: 2rem; }
+  .tempat { margin: 0; display: grid; gap: 0; }
+  .tempat div { padding: 1.5rem 0; border-top: 1px solid var(--garis); }
+  .tempat div:last-child { border-bottom: 1px solid var(--garis); }
+  .tempat dt { font-weight: 700; font-size: 1.15rem; margin-bottom: .4rem; }
+  .tempat dd { margin: 0; color: var(--redup); line-height: 1.6; }
+
+  .unggul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; margin: 3rem 0 6rem; }
+  .unggul h3 { font-size: 1.1rem; margin: 0 0 .45rem; }
+  .unggul p { margin: 0; color: var(--redup); line-height: 1.6; }
+  .unggul div:first-child h3 { color: var(--primer); }
+
+  .faq { border-top: 1px solid var(--garis); }
+  details { border-bottom: 1px solid var(--garis); }
+  summary { cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; position: relative; border-radius: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: .4rem; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--primer); border-bottom: 2px solid var(--primer); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+  details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  summary h3 { display: inline; font-size: 1.04rem; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  summary:hover h3 { color: var(--primer); }
+  details p { margin: 0 0 1.4rem; line-height: 1.7; color: var(--redup); max-width: 62ch; }
+
+  .ajakan { background: var(--primer); color: #fff; padding: 4.5rem 0; }
+  .ajakan-isi { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .ajakan h2 { color: #fff; margin-bottom: .6rem; }
+  .ajakan p { margin: 0; color: #d4efe9; line-height: 1.6; max-width: 520px; }
+
+  footer { padding-top: 2.5rem; padding-bottom: 3rem; display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: .92rem; color: var(--redup); }
+  footer p { margin: 0; }
+  .f-nama { font-weight: 700; color: var(--teks); margin-right: auto !important; }
+
+  @media (max-width: 1024px) {
+    .kolom-empat { grid-template-columns: repeat(2, 1fr); }
+    .layar-isi { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .hero { flex-direction: column; min-height: 0; }
+    .hero-gambar { position: relative; order: 2; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-position: center; -webkit-mask-image: none; mask-image: none; }
+    .hero-isi { order: 1; padding: 2.5rem 1.25rem 1.5rem; }
+    .gelombang { height: 50px; }
+    .dua-kolom { grid-template-columns: 1fr; gap: 2rem; }
+    .lekat { position: static; }
+    .unggul { grid-template-columns: 1fr 1fr; }
+    .baris li { grid-template-columns: 3rem 1fr; }
+    .baris p { grid-column: 2; }
+    .ajakan-isi { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .bungkus { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .nama { font-size: 2.5rem; }
+    .logo { width: 68px; height: 68px; }
+    .kolom-empat, .unggul { grid-template-columns: 1fr; gap: 2rem; }
+    .layar-daftar { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; margin-right: -1.25rem; padding-right: 1.25rem; }
+    .layar-daftar figure { scroll-snap-align: start; }
+    .layar-daftar figure:nth-child(2) { margin-top: 0; }
+    .fitur, .layar, .putih { padding-top: 4rem; padding-bottom: 4rem; }
+    .ruang { padding-top: 4rem; }
+    .baris, .unggul { margin-bottom: 4rem; }
+    footer { flex-direction: column; }
+  }
+</style>
