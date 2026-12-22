@@ -1,5 +1,5 @@
 export const situs = {
-  url: 'https://praktek-bidan-mandiri.vercel.app',
+  url: 'https://praktek-mandiri-bidan.vercel.app',
   nama: 'PMB — Praktek Mandiri Bidan',
   namaPendek: 'PMB',
   pengembang: 'LunaBlue',

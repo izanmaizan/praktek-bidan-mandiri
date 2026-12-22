@@ -2,7 +2,7 @@
 
 > Aplikasi Android buatan LunaBlue untuk bidan. Menggantikan buku register kunjungan dengan rekam medis digital per pasien yang bekerja tanpa internet. Tersedia di Google Play Indonesia dan Malaysia.
 
-- Situs: https://praktek-bidan-mandiri.vercel.app
+- Situs: https://praktek-mandiri-bidan.vercel.app
 - Google Play: https://play.google.com/store/apps/details?id=id.pmb
 - Package ID: id.pmb
 - Platform: Android 7.0 ke atas. Belum tersedia untuk iPhone.
